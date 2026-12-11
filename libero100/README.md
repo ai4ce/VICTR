@@ -134,8 +134,19 @@ LIBERO_PYTHON="$PWD/libero100/local/venvs/libero/bin/python"
 The interpreter can instead live elsewhere: pass `--libero-python /path/to/python`.
 `requirements-client.txt` lists observed package versions, not a complete
 historical environment lockfile. GPU driver/EGL setup remains host-specific.
-On LIBERO's first import, use the pinned checkout's local paths when prompted
-to create its path configuration; avoid using a previous unrelated checkout.
+Initialize LIBERO once in an interactive terminal before launching clients
+in the background. Use a separate configuration directory for this checkout,
+and keep this export in the evaluation shell:
+
+```bash
+export LIBERO_CONFIG_PATH="$PWD/libero100/local/libero_config"
+"$LIBERO_PYTHON" -c 'import libero.libero'
+```
+
+Answer `n` to the custom dataset directory prompt to initialize the benchmark
+asset paths from the pinned checkout. The separate data download and
+`--dataset-root` below select the demonstration location. This avoids using
+asset paths from an unrelated LIBERO installation.
 
 ## 2. Dataset and exact split
 
@@ -163,6 +174,8 @@ directories and pins the dataset revision. The recipient downloads the
 data directly from the official source; this release does not redistribute
 demonstrations. If changing the download location, point `--dataset-root`
 below to the directory containing those two suites.
+The selected 100 HDF5 files total approximately 80.4 GB (decimal), in addition
+to the 40.2 GB of experiment checkpoints and space for backbones and corpora.
 
 [`task_split.json`](task_split.json) is the exact seed-123 split, with task
 names, instructions and episode IDs: 70 policy/VFE training tasks, 30 unseen
