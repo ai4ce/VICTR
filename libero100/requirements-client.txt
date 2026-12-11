@@ -9,6 +9,9 @@ imageio==2.35.1
 tyro==1.0.13
 websockets==13.1
 msgpack==1.1.1
+dm-tree==0.1.8
+termcolor==2.4.0
+huggingface-hub==0.36.2
 opencv-python==4.6.0.66
 numba==0.58.1
 matplotlib==3.5.3

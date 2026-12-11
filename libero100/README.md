@@ -16,9 +16,8 @@ CPU tests cover preprocessing, path relocation, RPC, command planning and
 download integrity; this portable package has not yet been validated by
 rerunning all 1,500 GPU rollouts per policy.
 
-Source code, the task split and reproduction documentation are on
-[the LIBERO release branch on GitHub](https://github.com/ai4ce/VICTR/tree/libero100-reproduction),
-targeting the `IC-VFE` branch for integration.
+Source code, the task split and reproduction documentation are on the
+[`IC-VFE` branch of `ai4ce/VICTR`](https://github.com/ai4ce/VICTR/tree/IC-VFE/libero100).
 Model weights, cards and file checksums are distributed through Hugging Face.
 
 ## Results and checkpoint identities
@@ -58,7 +57,7 @@ Robo-Dopamine-supervised real-robot VFE described in the main paper.
 ## 1. Code and environments
 
 ```bash
-git clone --branch libero100-reproduction --single-branch https://github.com/ai4ce/VICTR.git
+git clone --branch IC-VFE --single-branch https://github.com/ai4ce/VICTR.git
 cd VICTR
 python libero100/run.py check
 python libero100/run.py setup             # print the clone/checkout commands
@@ -81,8 +80,32 @@ not depend on any author's conda installation.
 
 **VFE:** use Python 3.10+, a CUDA-compatible PyTorch build, and the top-level
 `requirements.txt`; install this repository with `pip install --no-deps -e .`.
-Access to the Gemma pretrained repositories is needed. This environment runs
-`prepare-vfe`, the VFE service and the launcher itself.
+This environment runs `prepare-vfe`, the VFE service and the launcher itself:
+
+```bash
+python -m pip install -r requirements.txt
+python -m pip install --no-deps -e .
+```
+
+For VICTR, accept Google's access terms for
+[`google/gemma-3-4b-pt`](https://huggingface.co/google/gemma-3-4b-pt) and
+[`google/gemma-3-270m`](https://huggingface.co/google/gemma-3-270m) using your
+own Hugging Face account. The runtime initializes these backbones before
+loading the released VFE checkpoint; the four experiment checkpoints alone
+do not remove this requirement. Set the cache location before authenticating
+and keep the same `HF_HOME` in the shell used to launch evaluation:
+
+```bash
+export HF_HOME="$PWD/libero100/local/huggingface"
+hf auth login
+```
+
+The baseline and RICL do not use Gemma through VFE. All policies also fetch
+the public [PaliGemma tokenizer](https://storage.googleapis.com/big_vision/paligemma_tokenizer.model).
+RICL/VICTR retrieval and corpus building fetch
+[DINOv2 ViT-B/14](https://github.com/facebookresearch/dinov2) through
+`torch.hub`. Allow network access on the first run, or populate the same
+model/tokenizer caches before running offline.
 
 **OpenPI forks:** use Python 3.11 and `uv`. Initialize their dependencies from
 each repository's lockfile:
@@ -121,11 +144,18 @@ download script from the LIBERO client environment:
 
 ```bash
 "$LIBERO_PYTHON" libero100/local/repos/LIBERO/benchmark_scripts/download_libero_datasets.py \
-  --datasets libero_100 --use-huggingface
+  --datasets libero_100 --use-huggingface \
+  --download-dir "$PWD/libero100/local/datasets"
 ```
 
-Point `--dataset-root` below to the resulting directory containing
-`libero_90/` and `libero_10/`. This launcher does not redistribute demonstrations.
+The download source is the public
+[`yifengzhu-hf/LIBERO-datasets`](https://huggingface.co/datasets/yifengzhu-hf/LIBERO-datasets)
+repository used by the pinned benchmark downloader. Its `libero_100/`
+subdirectory contains `libero_90/` and `libero_10/`, so the command above
+produces `libero100/local/datasets/libero_100/` as the dataset root.
+If changing the download location, point `--dataset-root` below to the
+directory containing those two suites. This launcher does not redistribute
+demonstrations.
 
 [`task_split.json`](task_split.json) is the exact seed-123 split, with task
 names, instructions and episode IDs: 70 policy/VFE training tasks, 30 unseen
@@ -137,7 +167,8 @@ with another task ordering or RNG.
 Generate VFE labels and machine-local data references (CPU preprocessing):
 
 ```bash
-python libero100/run.py prepare-vfe --dataset-root /path/to/libero/datasets --execute
+python libero100/run.py prepare-vfe \
+  --dataset-root libero100/local/datasets/libero_100 --execute
 ```
 
 This writes `local/vfe_data_splits.json` and versioned metadata/labels under
@@ -246,6 +277,24 @@ the output directory. Sampling and device execution can affect exact scores;
 the table above identifies the saved original results, not a new measurement.
 
 ## Validation
+
+### What a recipient needs
+
+| Item | Availability |
+| --- | --- |
+| Evaluation launchers, VFE runtime, exact task/demo split and configurations | Included in this public GitHub branch |
+| Three policy checkpoints and the matching LIBERO VFE checkpoint | Public Hugging Face downloads, with immutable revisions and checksums |
+| Policy/retrieval implementations and benchmark assets/initial states | Public repositories pinned in `manifest.json`; fetched by `setup --execute` |
+| LIBERO-100 demonstrations | Download from the official public dataset using the command above |
+| Retrieval corpora and VFE preprocessing metadata | Build locally using `prepare-vfe` and `build-corpora`; no private cache is required |
+| Gemma backbones used by VFE | Obtain access from Google and authenticate your own Hugging Face account |
+| DINOv2 weights and PaliGemma tokenizer | Public upstream downloads on first use |
+| CUDA/EGL runtime and GPU resources | Provide on the recipient's machine or cluster |
+
+The release supplies the artifacts and instructions needed to evaluate the
+saved checkpoints. It is not a prebuilt environment or a claim of a fresh
+end-to-end GPU reproduction. The checks below cover CPU behavior; rerunning
+the three full evaluations requires 4,500 rollouts in total.
 
 ```bash
 python libero100/run.py check
