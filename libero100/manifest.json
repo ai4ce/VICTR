@@ -18,6 +18,13 @@
     }
   },
   "split": "task_split.json",
+  "dataset": {
+    "repo_id": "yifengzhu-hf/LIBERO-datasets",
+    "repo_type": "dataset",
+    "revision": "f13aa24a3da8c43c7225569f28c562979fa0e35a",
+    "allow_patterns": ["libero_90/*", "libero_10/*"],
+    "source": "Official LIBERO benchmark Hugging Face mirror; downloaded separately by the recipient"
+  },
   "policy_init": "gs://openpi-assets/checkpoints/pi05_base/params",
   "methods": {
     "baseline": {

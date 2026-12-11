@@ -139,23 +139,30 @@ to create its path configuration; avoid using a previous unrelated checkout.
 
 ## 2. Dataset and exact split
 
-Download the official LIBERO-100 demonstrations using the pinned benchmark's
-download script from the LIBERO client environment:
+Download LIBERO-100 demonstrations yourself from the data source linked by
+the [official LIBERO repository](https://github.com/Lifelong-Robot-Learning/LIBERO).
+`setup --execute` fetches that official benchmark checkout; demonstrations
+are a separate download. Use its official Hugging Face mirror from the VFE
+environment (which provides the `hf` command):
 
 ```bash
-"$LIBERO_PYTHON" libero100/local/repos/LIBERO/benchmark_scripts/download_libero_datasets.py \
-  --datasets libero_100 --use-huggingface \
-  --download-dir "$PWD/libero100/local/datasets"
+hf download yifengzhu-hf/LIBERO-datasets --repo-type dataset \
+  --revision f13aa24a3da8c43c7225569f28c562979fa0e35a \
+  --include 'libero_90/*' --include 'libero_10/*' \
+  --local-dir libero100/local/datasets
 ```
 
 The download source is the public
 [`yifengzhu-hf/LIBERO-datasets`](https://huggingface.co/datasets/yifengzhu-hf/LIBERO-datasets)
-repository used by the pinned benchmark downloader. Its `libero_100/`
-subdirectory contains `libero_90/` and `libero_10/`, so the command above
-produces `libero100/local/datasets/libero_100/` as the dataset root.
-If changing the download location, point `--dataset-root` below to the
-directory containing those two suites. This launcher does not redistribute
-demonstrations.
+repository named by the pinned benchmark's
+[`download_utils.py`](https://github.com/Lifelong-Robot-Learning/LIBERO/blob/8f1084e3132a39270c3a13ebe37270a43ece2a01/libero/libero/utils/download_utils.py).
+That version of the upstream `--datasets libero_100 --use-huggingface`
+helper requests `libero_100/*`, but this mirror stores `libero_90/` and
+`libero_10/` directly at its root. The command above selects the actual
+directories and pins the dataset revision. The recipient downloads the
+data directly from the official source; this release does not redistribute
+demonstrations. If changing the download location, point `--dataset-root`
+below to the directory containing those two suites.
 
 [`task_split.json`](task_split.json) is the exact seed-123 split, with task
 names, instructions and episode IDs: 70 policy/VFE training tasks, 30 unseen
@@ -168,7 +175,7 @@ Generate VFE labels and machine-local data references (CPU preprocessing):
 
 ```bash
 python libero100/run.py prepare-vfe \
-  --dataset-root libero100/local/datasets/libero_100 --execute
+  --dataset-root libero100/local/datasets --execute
 ```
 
 This writes `local/vfe_data_splits.json` and versioned metadata/labels under
