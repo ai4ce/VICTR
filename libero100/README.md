@@ -16,8 +16,9 @@ CPU tests cover preprocessing, path relocation, RPC, command planning and
 download integrity; this portable package has not yet been validated by
 rerunning all 1,500 GPU rollouts per policy.
 
-Source code, the task split and reproduction documentation are maintained in
-[the IC-VFE branch on GitHub](https://github.com/ai4ce/VICTR/tree/IC-VFE).
+Source code, the task split and reproduction documentation are on
+[the LIBERO release branch on GitHub](https://github.com/ai4ce/VICTR/tree/libero100-reproduction),
+targeting the `IC-VFE` branch for integration.
 Model weights, cards and file checksums are distributed through Hugging Face.
 
 ## Results and checkpoint identities
@@ -57,7 +58,7 @@ Robo-Dopamine-supervised real-robot VFE described in the main paper.
 ## 1. Code and environments
 
 ```bash
-git clone --branch IC-VFE --single-branch https://github.com/ai4ce/VICTR.git
+git clone --branch libero100-reproduction --single-branch https://github.com/ai4ce/VICTR.git
 cd VICTR
 python libero100/run.py check
 python libero100/run.py setup             # print the clone/checkout commands
