@@ -5,8 +5,11 @@ in Table III of [VICTR](https://arxiv.org/abs/2611.08698). It includes the
 two-camera LIBERO VFE runtime, the exact task/demo split, portable launchers,
 and immutable revisions of the public policy forks. Run commands from the
 repository root. Linux, Bash 5.1+, NVIDIA GPUs and working MuJoCo EGL rendering
-are required for rollout. On a cluster, run GPU commands inside a GPU allocation;
-these launchers do not submit jobs.
+are required for rollout. Install the host OpenGL/EGL runtime libraries,
+including `libGL.so.1` (needed when OpenCV is imported) and `libEGL.so.1`,
+alongside the GPU driver. A bare CPU login node may fail even a client
+`--help` import when these system libraries are absent. On a cluster, run
+GPU commands inside a GPU allocation; these launchers do not submit jobs.
 
 **Release status:** all four LIBERO checkpoints are public on Hugging Face.
 The exact repository revisions and per-file SHA256 hashes are pinned in
