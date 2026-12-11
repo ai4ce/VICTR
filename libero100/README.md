@@ -51,7 +51,8 @@ runtime. Optimizer state, random-number state, training progress, internal
 run names and machine-specific paths are excluded. Local preprocessing
 reconstructs the retrieval banks and VFE data references from official data.
 Update older checkouts to the current `IC-VFE` branch before downloading:
-previous artifact revisions were retired when removing training metadata.
+the public repositories now end in `-inference`. Earlier repositories are
+private archives because old commit URLs could expose retired metadata.
 
 ## 1. Code and environments
 
@@ -218,10 +219,10 @@ offline context-feature cache is not required.
 
 | Model | Hugging Face repository |
 | --- | --- |
-| pi0.5 baseline | [Lewis31231/victr-libero100-pi05-baseline](https://huggingface.co/Lewis31231/victr-libero100-pi05-baseline) |
-| RICL, no interpolation, k=1 | [Lewis31231/victr-libero100-ricl-pi05-nointerp-k1](https://huggingface.co/Lewis31231/victr-libero100-ricl-pi05-nointerp-k1) |
-| VICTR, k=1 | [Lewis31231/victr-libero100-victr-pi05-k1](https://huggingface.co/Lewis31231/victr-libero100-victr-pi05-k1) |
-| LIBERO IC-VFE | [Lewis31231/victr-libero100-ic-vfe](https://huggingface.co/Lewis31231/victr-libero100-ic-vfe) |
+| pi0.5 baseline | [Lewis31231/victr-libero100-pi05-baseline-inference](https://huggingface.co/Lewis31231/victr-libero100-pi05-baseline-inference) |
+| RICL, no interpolation, k=1 | [Lewis31231/victr-libero100-ricl-pi05-nointerp-k1-inference](https://huggingface.co/Lewis31231/victr-libero100-ricl-pi05-nointerp-k1-inference) |
+| VICTR, k=1 | [Lewis31231/victr-libero100-victr-pi05-k1-inference](https://huggingface.co/Lewis31231/victr-libero100-victr-pi05-k1-inference) |
+| LIBERO IC-VFE | [Lewis31231/victr-libero100-ic-vfe-inference](https://huggingface.co/Lewis31231/victr-libero100-ic-vfe-inference) |
 
 After installing the VFE environment:
 

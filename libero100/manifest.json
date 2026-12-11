@@ -58,8 +58,8 @@
   "artifacts": {
     "baseline": {
       "path": "baseline/9999",
-      "repo_id": "Lewis31231/victr-libero100-pi05-baseline",
-      "revision": "baf128977a76385bf0e1b13f321426c86878997b",
+      "repo_id": "Lewis31231/victr-libero100-pi05-baseline-inference",
+      "revision": "6a9ad87105e3379f0fcaa35ce760576796a005d9",
       "status": "published",
       "required": [
         "params",
@@ -146,8 +146,8 @@
     },
     "ricl": {
       "path": "ricl/9999",
-      "repo_id": "Lewis31231/victr-libero100-ricl-pi05-nointerp-k1",
-      "revision": "8166ae56b70dae54a3bb4ce0b1dc91035a06afa5",
+      "repo_id": "Lewis31231/victr-libero100-ricl-pi05-nointerp-k1-inference",
+      "revision": "5a5e897114d220f84b27672ca60203e2f7932d02",
       "status": "published",
       "required": [
         "params",
@@ -238,8 +238,8 @@
     },
     "victr": {
       "path": "victr/4999",
-      "repo_id": "Lewis31231/victr-libero100-victr-pi05-k1",
-      "revision": "ed1fec66338b48f0b85bb7d6de1c7f101062e0da",
+      "repo_id": "Lewis31231/victr-libero100-victr-pi05-k1-inference",
+      "revision": "30c5daab538da90b927134d19afa7a887ec98682",
       "status": "published",
       "required": [
         "params",
@@ -326,8 +326,8 @@
     },
     "vfe": {
       "path": "vfe/checkpoint_step_30000.pt",
-      "repo_id": "Lewis31231/victr-libero100-ic-vfe",
-      "revision": "24c0cddaac1b16e3517ad13987fbfa294edbb619",
+      "repo_id": "Lewis31231/victr-libero100-ic-vfe-inference",
+      "revision": "43aa5d5c8e8fe6b2502e41b924e2b670cfcec9ee",
       "status": "published",
       "data_split_preset": "libero100_seed123_70_30_query40_ctx10_new",
       "vfe_preset": "gemma3_270m_native_dualres_context104_stride5_freeze_vision_independent_context_attention",
