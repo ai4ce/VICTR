@@ -22,37 +22,30 @@
     "repo_id": "yifengzhu-hf/LIBERO-datasets",
     "repo_type": "dataset",
     "revision": "f13aa24a3da8c43c7225569f28c562979fa0e35a",
-    "allow_patterns": ["libero_90/*", "libero_10/*"],
+    "allow_patterns": [
+      "libero_90/*",
+      "libero_10/*"
+    ],
     "source": "Official LIBERO benchmark Hugging Face mirror; downloaded separately by the recipient"
   },
-  "policy_init": "gs://openpi-assets/checkpoints/pi05_base/params",
   "methods": {
     "baseline": {
       "config": "pi05_libero100_seed123",
       "checkpoint": "baseline/9999",
       "corpus": "victr_libero100_70_30_dino_v2",
-      "successes": 567,
-      "steps": 10000,
-      "batch_size": 32,
-      "experiment": "libero100_pi05_seed123_2gpu_bs32_10k"
+      "successes": 567
     },
     "ricl": {
       "config": "pi05_ricl_libero100_dino_k1_no_action_interpolation",
       "checkpoint": "ricl/9999",
       "corpus": "victr_libero100_70_30_dino_v2",
-      "successes": 618,
-      "steps": 10000,
-      "batch_size": 32,
-      "experiment": "libero100_pi05_ricl_dino_nointerp_k1_gpu01_bs32_10k_20260923_gh130"
+      "successes": 618
     },
     "victr": {
       "config": "pi05_victr_libero100_dino_progress_k1_4gpu",
       "checkpoint": "victr/4999",
       "corpus": "victr_libero100_70_30_dino_progress",
-      "successes": 688,
-      "steps": 5000,
-      "batch_size": 64,
-      "experiment": "libero100_pi05_victr_dino_progress_k1_gpu0123_bs64_5k_fast_v2_20260914_gh133"
+      "successes": 688
     }
   },
   "evaluation": {
@@ -66,7 +59,7 @@
     "baseline": {
       "path": "baseline/9999",
       "repo_id": "Lewis31231/victr-libero100-pi05-baseline",
-      "revision": "ac467a3a57dc2a1a0de2f036057f6c88ef02c427",
+      "revision": "baf128977a76385bf0e1b13f321426c86878997b",
       "status": "published",
       "required": [
         "params",
@@ -148,12 +141,13 @@
         }
       },
       "private": false,
-      "size_bytes": 12441296247
+      "size_bytes": 12441296247,
+      "artifact_type": "inference"
     },
     "ricl": {
       "path": "ricl/9999",
       "repo_id": "Lewis31231/victr-libero100-ricl-pi05-nointerp-k1",
-      "revision": "750e51bc13dd5d42fa0f24da4366f0d7089fb8f7",
+      "revision": "8166ae56b70dae54a3bb4ce0b1dc91035a06afa5",
       "status": "published",
       "required": [
         "params",
@@ -239,12 +233,13 @@
         }
       },
       "private": false,
-      "size_bytes": 12441305798
+      "size_bytes": 12441305798,
+      "artifact_type": "inference"
     },
     "victr": {
       "path": "victr/4999",
       "repo_id": "Lewis31231/victr-libero100-victr-pi05-k1",
-      "revision": "7e9b5051c0f916f30487343f6c2fe2d9b0a3c135",
+      "revision": "ed1fec66338b48f0b85bb7d6de1c7f101062e0da",
       "status": "published",
       "required": [
         "params",
@@ -326,26 +321,25 @@
         }
       },
       "private": false,
-      "size_bytes": 12440614471
+      "size_bytes": 12440614471,
+      "artifact_type": "inference"
     },
     "vfe": {
       "path": "vfe/checkpoint_step_30000.pt",
       "repo_id": "Lewis31231/victr-libero100-ic-vfe",
-      "revision": "a5f3d671c6e76a35c1cdf589d9ba40178909f781",
+      "revision": "24c0cddaac1b16e3517ad13987fbfa294edbb619",
       "status": "published",
-      "training_steps": 30000,
-      "global_batch_size": 160,
-      "lr": 1e-05,
       "data_split_preset": "libero100_seed123_70_30_query40_ctx10_new",
       "vfe_preset": "gemma3_270m_native_dualres_context104_stride5_freeze_vision_independent_context_attention",
       "files": {
         "checkpoint_step_30000.pt": {
-          "size_bytes": 2852940510,
-          "sha256": "334254249323d4083d0c2fa03a28db27dc492400fe3f984d4e34f00fa459b661"
+          "size_bytes": 1506868530,
+          "sha256": "68bdf9526a4c51fdc6d525ebf4b71457483747855b786affe5579b6b7e3997a4"
         }
       },
       "private": false,
-      "size_bytes": 2852940510
+      "size_bytes": 1506868530,
+      "artifact_type": "inference"
     }
   }
 }

@@ -31,31 +31,27 @@ Model weights, cards and file checksums are distributed through Hugging Face.
 | RICL-pi0.5, no action interpolation, k=1 | `pi05_ricl_libero100_dino_k1_no_action_interpolation` | `ricl/9999` | 618 (41.200%) |
 | VICTR, k=1 | `pi05_victr_libero100_dino_progress_k1_4gpu` | `victr/4999` | 688 (45.867%) |
 
-All policy runs start from the official
-`gs://openpi-assets/checkpoints/pi05_base/params`, use full fine-tuning and a
-10-step continuous action horizon. Baseline and no-interpolation RICL use
-global BS32 for 10,000 steps. The recorded k=1 VICTR run uses BS64 for 5,000
-steps, warmup 500, peak LR 2.5e-5, final LR 2.5e-6. It has the same 320,000
-sample budget, but differs from the paper's blanket BS32/10k description.
-Do not substitute a warm-start policy or one of the earlier context encodings.
-
 VICTR here retrieves by the equal-weight sum of separately z-scored DINOv2
-and progress distances. During policy training, progress is linear ground
-truth, p(t)=t/(T-1). During rollout, context progress remains fixed and the
+and progress distances. Context progress is linear, p(t)=t/(T-1).
+During rollout, context progress remains fixed and the
 query progress is predicted by IC-VFE. RICL uses only DINOv2 visual distance;
 both target interpolation and rollout velocity interpolation are disabled.
 
-The separate LIBERO VFE is
-`vfe_context_gemma270m_dualres_blockcausal_bs160_2gpu_lr1e5_newgt_step10000`,
-**checkpoint_step_30000.pt** (the experiment name's `step10000` is historical).
-Its frozen visual encoder comes from `google/gemma-3-4b-pt`; the decoder is
-`google/gemma-3-270m`, trained with adapters, proprio encoder and value head,
-without LoRA. It uses `agentview_rgb` and `eye_in_hand_rgb`, joint/gripper
+The matching LIBERO VFE is **checkpoint_step_30000.pt**. Its visual encoder
+comes from `google/gemma-3-4b-pt`; the decoder is `google/gemma-3-270m`.
+It uses `agentview_rgb` and `eye_in_hand_rgb`, joint/gripper
 state (9 dimensions), 104 end-anchored context slots (520-frame window,
-stride 5), and dual-resolution tokens. Its supervision is per-demo linear
-value from -1 to 0, with 201-bin cross-entropy; AdamW, LR 1e-5, weight decay
-1e-4, global BS160, 30,000 steps. This is separate from the three-camera
-Robo-Dopamine-supervised real-robot VFE described in the main paper.
+stride 5), and dual-resolution tokens. Its output is a 201-bin value
+distribution over [-1, 0], converted to progress in [0, 1].
+
+This is an evaluation release. The three policies contain inference
+parameters and normalization assets. The VFE contains only model parameters,
+model configuration and the portable observation/split contract used by the
+runtime. Optimizer state, random-number state, training progress, internal
+run names and machine-specific paths are excluded. Local preprocessing
+reconstructs the retrieval banks and VFE data references from official data.
+Update older checkouts to the current `IC-VFE` branch before downloading:
+previous artifact revisions were retired when removing training metadata.
 
 ## 1. Code and environments
 
@@ -178,7 +174,7 @@ data directly from the official source; this release does not redistribute
 demonstrations. If changing the download location, point `--dataset-root`
 below to the directory containing those two suites.
 The selected 100 HDF5 files total approximately 80.4 GB (decimal), in addition
-to the 40.2 GB of experiment checkpoints and space for backbones and corpora.
+to the 38.8 GB of experiment checkpoints and space for backbones and corpora.
 
 [`task_split.json`](task_split.json) is the exact seed-123 split, with task
 names, instructions and episode IDs: 70 policy/VFE training tasks, 30 unseen
@@ -235,7 +231,7 @@ python libero100/download.py all --verify-only
 ```
 
 Downloads use immutable revisions and verify every weight file against its
-pinned SHA256. The three policies and VFE total about 40.2 GB (decimal).
+pinned SHA256. The three policies and VFE total about 38.8 GB (decimal).
 Use `--work-dir` consistently if changing the artifact location. The downloader
 creates this layout (or provide `--checkpoint` and `--vfe-checkpoint` explicitly):
 
@@ -249,13 +245,14 @@ libero100/local/checkpoints/
 
 Keep every file in `params/`, including Orbax metadata, and
 `assets/libero100_seed123_70_30/norm_stats.json`. The policy `train_state/`
-optimizer directories are unnecessary for inference. Keep the VFE `.pt`
-intact: its model configuration and run metadata are required. All three
+optimizer directories are unnecessary for inference. Keep the released VFE
+inference `.pt` intact: its model configuration and four portable runtime
+settings are required. All three
 policy checkpoints contain the fine-tuned parameters; a separate download
 of `pi05_base` is not needed for their inference.
 
-Source run identities, final checkpoint steps, immutable Hugging Face revisions
-and per-file checksums are recorded in `manifest.json`. The downloader does
+Policy configurations, immutable Hugging Face revisions and per-file
+checksums are recorded in `manifest.json`. The downloader does
 not trust a downloaded checksum manifest in place of these pinned hashes.
 
 ## 4. Evaluate

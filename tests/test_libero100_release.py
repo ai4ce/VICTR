@@ -83,7 +83,7 @@ def test_plans_do_not_create_work_directories(tmp_path):
 
 
 def test_libero_preprocess_and_runtime_use_relocated_raw_context(tmp_path, monkeypatch):
-    from vfe import libero_preprocess, runtime
+    from vfe import evaluate, libero_preprocess, runtime
 
     full = runner.read_json(ROOT / "libero100/task_split.json")
     tasks = [full["train_tasks"][0], full["unseen_eval_tasks"][0]]
@@ -115,18 +115,12 @@ def test_libero_preprocess_and_runtime_use_relocated_raw_context(tmp_path, monke
     np.testing.assert_array_equal(labels["value_continuous"], [-1, 0])
     assert len(resolve_data_split(preset_name=runner.PRESET, phase="eval_unseen", preset_path=config)["task_id_set"]) == 30
 
-    class Model:
-        checkpoint_run_config = {
-            "data_split_preset": runner.PRESET, "data_split_config": "/unavailable/old/config.json",
-            "vfe_config": "/unavailable/old/presets.json",
-            "vfe_preset": "gemma3_270m_native_dualres_context104_stride5_freeze_vision_independent_context_attention",
-        }
-        checkpoint_data_split_preset = runner.PRESET
-        config = VfeModelConfig.from_dict({
-            "backbone": "gemma3_native_style_270m_context", "proprio_dim": 9,
-            "context_max_timesteps": 104, "context_views": 2, "freeze_vision": True,
-        })
-        encodes = 0
+    class Model(torch.nn.Module):
+        def __init__(self, config):
+            super().__init__()
+            self.config = config
+            self.bias = torch.nn.Parameter(torch.zeros(1))
+            self.encodes = 0
 
         def encode_context_tokens_for_eval(self, images, proprio, valid_mask, progress, features, positions):
             assert images is not None and features is None
@@ -134,16 +128,32 @@ def test_libero_preprocess_and_runtime_use_relocated_raw_context(tmp_path, monke
             self.encodes += 1
             return torch.zeros(1, 2, 3), torch.ones(1, 2, dtype=torch.bool)
 
-        def __call__(self, **kwargs):
-            return torch.zeros(1, 201)
+        def forward(self, **kwargs):
+            return torch.zeros(1, 201) + self.bias
 
         def expected_value(self, logits):
             return torch.tensor(-0.25)
 
-    model = Model()
-    monkeypatch.setattr(runtime, "load_model", lambda path, device: model)
+    # Exercise the real checkpoint loader with only the exported inference
+    # fields. The full model/backbones are replaced by a tiny CPU module.
+    checkpoint = tmp_path / "inference.pt"
+    torch.save({
+        "model_state": {"bias": torch.zeros(1)},
+        "model_config": {
+            "backbone": "gemma3_native_style_270m_context", "proprio_dim": 9,
+            "context_max_timesteps": 104, "context_views": 2, "freeze_vision": True,
+        },
+        "run_config": {
+            "data_split_preset": runner.PRESET,
+            "data_split_config": "libero100/local/vfe_data_splits.json",
+            "vfe_config": "libero100/vfe_presets.json",
+            "vfe_preset": "gemma3_270m_native_dualres_context104_stride5_freeze_vision_independent_context_attention",
+        },
+    }, checkpoint)
+    assert set(torch.load(checkpoint, weights_only=True)) == {"model_state", "model_config", "run_config"}
+    monkeypatch.setattr(evaluate, "ValueFunctionEstimator", Model)
     predictor = runtime.LiberoVfeProgressPredictor(
-        tmp_path / "unused.pt", repo_root=tmp_path, device="cpu", data_split_config=config,
+        checkpoint, repo_root=tmp_path, device="cpu", data_split_config=config,
         vfe_config=ROOT / "libero100/vfe_presets.json",
     )
     observation = {
@@ -154,7 +164,7 @@ def test_libero_preprocess_and_runtime_use_relocated_raw_context(tmp_path, monke
     try:
         assert predictor.predict(observation, records[1].task_id) == 0.75
         assert predictor.predict(observation, records[1].task_id) == 0.75
-        assert model.encodes == 1
+        assert predictor.model.encodes == 1
     finally:
         predictor.close()
 
