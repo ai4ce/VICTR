@@ -187,7 +187,7 @@ def trajectory_metrics(target: np.ndarray, prediction: np.ndarray, monotonicity_
 
 def load_model(checkpoint_path: str | Path, device: torch.device) -> ValueFunctionEstimator:
     print(f"loading checkpoint on CPU: {checkpoint_path}", flush=True)
-    checkpoint = torch.load(checkpoint_path, map_location="cpu")
+    checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
     config = VfeModelConfig.from_dict(checkpoint["model_config"])
     print("constructing model", flush=True)
     model = ValueFunctionEstimator(config)

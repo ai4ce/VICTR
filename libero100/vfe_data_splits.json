@@ -1,0 +1,28 @@
+{
+  "libero100_seed123_70_30_query40_ctx10_new": {
+    "description": "Context-demo VFE split: the same seed-controlled 70/30 task and 40/10 query/context partition as libero100_seed123_70_30_query40_ctx10, with every demo independently labeled from -1 to 0.",
+    "value_target_semantics": "per_demo_relative_progress_v1",
+    "manifest": "task_split.json",
+    "preprocess": {
+      "dataset_root": "libero100/local/datasets",
+      "output_dir": "libero100/local/processed/vfe",
+      "libero_root": "libero100/local/repos/LIBERO",
+      "seed": 0,
+      "demos_per_task": 50,
+      "train_demos_per_task": 45,
+      "test_demos_per_task": 5,
+      "num_bins": 201,
+      "value_min": -1.0,
+      "value_max": 0.0,
+      "strict_demo_count": true,
+      "paper_reference_path": "",
+      "dataset_format": "libero_hdf5"
+    },
+    "train": {
+      "manifest_phase": "train"
+    },
+    "eval_unseen": {
+      "manifest_phase": "eval_unseen"
+    }
+  }
+}

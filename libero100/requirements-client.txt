@@ -1,0 +1,24 @@
+# Observed LIBERO rollout environment (Python 3.8.13). Install Torch separately
+# using the CUDA 11.3 wheel index as shown in README.md.
+numpy==1.22.4
+robosuite==1.4.1
+bddl==1.0.1
+mujoco==3.2.3
+gym==0.25.2
+imageio==2.35.1
+tyro==1.0.13
+websockets==13.1
+msgpack==1.1.1
+opencv-python==4.6.0.66
+numba==0.58.1
+matplotlib==3.5.3
+einops==0.4.1
+easydict==1.9
+robomimic==0.2.0
+cloudpickle==2.1.0
+hydra-core==1.2.0
+transformers==4.21.1
+tqdm==4.67.3
+PyYAML==6.0.3
+Pillow==10.4.0
+h5py==3.11.0

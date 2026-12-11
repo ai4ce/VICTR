@@ -10,6 +10,14 @@ instruction, and a reference demonstration. This repository provides data
 preprocessing, context-feature caching, training, evaluation, and prediction
 scoring. VLA policy training and robot rollout code are separate from this release.
 
+For the supplementary **LIBERO-100 policy results in Table III**, use the
+[LIBERO-100 reproduction guide](libero100/README.md). It provides the fixed
+70/30 task and 40/10 demo split, pinned policy forks, corpus builders, and
+evaluation launchers for pi0.5, RICL without interpolation (k=1), and VICTR
+(k=1), including the separate two-camera LIBERO VFE runtime. The four LIBERO
+checkpoints are available on Hugging Face, with pinned downloads and file
+checksums; they are different from the real-robot models listed below.
+
 ## Models
 
 | Experiment | Model | Checkpoint |

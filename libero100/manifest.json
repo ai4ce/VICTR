@@ -1,0 +1,344 @@
+{
+  "paper": "https://arxiv.org/abs/2611.08698",
+  "table": "III",
+  "repositories": {
+    "openpi": {
+      "url": "https://github.com/LewisZZZ-Zhang/openpi.git",
+      "revision": "a3772bf59ab1325707c5a68a8e3a7467bf048343",
+      "branch": "sub"
+    },
+    "ricl_openpi": {
+      "url": "https://github.com/LewisZZZ-Zhang/ricl_openpi.git",
+      "revision": "8e3e4a4672d0e4509fd77e4ab74907238e825b5c",
+      "branch": "sub"
+    },
+    "LIBERO": {
+      "url": "https://github.com/Lifelong-Robot-Learning/LIBERO.git",
+      "revision": "8f1084e3132a39270c3a13ebe37270a43ece2a01"
+    }
+  },
+  "split": "task_split.json",
+  "policy_init": "gs://openpi-assets/checkpoints/pi05_base/params",
+  "methods": {
+    "baseline": {
+      "config": "pi05_libero100_seed123",
+      "checkpoint": "baseline/9999",
+      "corpus": "victr_libero100_70_30_dino_v2",
+      "successes": 567,
+      "steps": 10000,
+      "batch_size": 32,
+      "experiment": "libero100_pi05_seed123_2gpu_bs32_10k"
+    },
+    "ricl": {
+      "config": "pi05_ricl_libero100_dino_k1_no_action_interpolation",
+      "checkpoint": "ricl/9999",
+      "corpus": "victr_libero100_70_30_dino_v2",
+      "successes": 618,
+      "steps": 10000,
+      "batch_size": 32,
+      "experiment": "libero100_pi05_ricl_dino_nointerp_k1_gpu01_bs32_10k_20260923_gh130"
+    },
+    "victr": {
+      "config": "pi05_victr_libero100_dino_progress_k1_4gpu",
+      "checkpoint": "victr/4999",
+      "corpus": "victr_libero100_70_30_dino_progress",
+      "successes": 688,
+      "steps": 5000,
+      "batch_size": 64,
+      "experiment": "libero100_pi05_victr_dino_progress_k1_gpu0123_bs64_5k_fast_v2_20260914_gh133"
+    }
+  },
+  "evaluation": {
+    "tasks": 30,
+    "trials_per_task": 50,
+    "seed": 7,
+    "replan_steps": 5,
+    "num_steps_wait": 10
+  },
+  "artifacts": {
+    "baseline": {
+      "path": "baseline/9999",
+      "repo_id": "Lewis31231/victr-libero100-pi05-baseline",
+      "revision": "ac467a3a57dc2a1a0de2f036057f6c88ef02c427",
+      "status": "published",
+      "required": [
+        "params",
+        "assets/libero100_seed123_70_30/norm_stats.json",
+        "_CHECKPOINT_METADATA"
+      ],
+      "files": {
+        "_CHECKPOINT_METADATA": {
+          "size_bytes": 426,
+          "sha256": "846e6766d75736da2e0edf5c9e872f4c3c8e037270f38094e18653144bcf6580"
+        },
+        "assets/libero100_seed123_70_30/norm_stats.json": {
+          "size_bytes": 1963,
+          "sha256": "f759d9913867524ec0072de8df63d3d52b5f2c196450d42dc1fab81e61738561"
+        },
+        "params/_METADATA": {
+          "size_bytes": 23512,
+          "sha256": "45c1bdc939ee0476d7756f1fb8ea785678c6901334337c0c633a2b4742c3ecb5"
+        },
+        "params/_sharding": {
+          "size_bytes": 13974,
+          "sha256": "4349436f3db37d46112a110b7bb05a41187626fe82f98e6b171369b9f1c310a7"
+        },
+        "params/array_metadatas/process_0": {
+          "size_bytes": 9100,
+          "sha256": "97756b936d81acae1b4b71791e1182f9e3bb5e178e4a8602601f9f00e9641b8f"
+        },
+        "params/d/856b2463129d709fead363a2fb419484": {
+          "size_bytes": 2647,
+          "sha256": "5a9258a06e3bff15d969e2c97e562ec2ed15a4e4f86025708c6a40762da73420"
+        },
+        "params/manifest.ocdbt": {
+          "size_bytes": 118,
+          "sha256": "0b976e25298d436c0c7759ded76738313d8cef7f6c1dcff06344f74762b63243"
+        },
+        "params/ocdbt.process_0/d/383bcb28152bea45a7c777a06a228a15": {
+          "size_bytes": 1312996197,
+          "sha256": "f190e2711a81c3a0784f0f68f740d9bc7cb85d00c76936a087dd6a4fdb16c87f"
+        },
+        "params/ocdbt.process_0/d/524008f28e03db30af1579a20bc57019": {
+          "size_bytes": 2240307688,
+          "sha256": "f42cb4a651f9ba02a7a6bc4f7340481cfeeaa88585de11d8046bd606c0fbaeda"
+        },
+        "params/ocdbt.process_0/d/82c2c917960b0b2e9e45f636f71c82af": {
+          "size_bytes": 125557983,
+          "sha256": "8ea9431a1f8ffb05a662afbd15b6dcae08ae10801a06cfeb159f47df046f25f7"
+        },
+        "params/ocdbt.process_0/d/bc7f6b396823a03d806d553ea1011440": {
+          "size_bytes": 3077293769,
+          "sha256": "544b9a0b660fcdd799723dba128b6013354d674f02332488685e597a8e4f4baa"
+        },
+        "params/ocdbt.process_0/d/be6d21ad943e4c9121592a2c01428e89": {
+          "size_bytes": 5486,
+          "sha256": "2ae717bd9417a44b524a21b288e43bc62b705585b882e80e626ebaec72d7538e"
+        },
+        "params/ocdbt.process_0/d/bf88d9a536d476f3798362b030a12dea": {
+          "size_bytes": 1147,
+          "sha256": "253ecd410374b1fbb85ff6beb9744363129154d6dc0cf30c5c9fe269a241147e"
+        },
+        "params/ocdbt.process_0/d/d3493345dd3d624c5567aad5c444f580": {
+          "size_bytes": 1120149839,
+          "sha256": "0d2e332fb036a37a2229bf93765b0e92a88e790b3b753ac04151a3e5c2d30e67"
+        },
+        "params/ocdbt.process_0/d/e4e1d40c43fd7b6151825e67e4799edb": {
+          "size_bytes": 2324493590,
+          "sha256": "2f12b1e275efa7620ec76d9554e24fbbd3e0735a5f74a9be0f2ff50b912d3f15"
+        },
+        "params/ocdbt.process_0/d/e5e541a45b83f3d4c8d7502283fc4b79": {
+          "size_bytes": 2240438184,
+          "sha256": "d8a8b82af2937c110405c110ef0711e090814e4505b27908e078bfa471343c50"
+        },
+        "params/ocdbt.process_0/d/ee2bbe84388face81694ac3f7ba3ad0d": {
+          "size_bytes": 219,
+          "sha256": "2291c82a77115e1b38a94d245570ce162f40c50e1fafa3deaeb6c6f6ae1c499c"
+        },
+        "params/ocdbt.process_0/manifest.ocdbt": {
+          "size_bytes": 405,
+          "sha256": "661cf4e7878c64e4841d6709e13527340281b2fde57cea764b7a57e5ea9600ca"
+        }
+      },
+      "private": false,
+      "size_bytes": 12441296247
+    },
+    "ricl": {
+      "path": "ricl/9999",
+      "repo_id": "Lewis31231/victr-libero100-ricl-pi05-nointerp-k1",
+      "revision": "750e51bc13dd5d42fa0f24da4366f0d7089fb8f7",
+      "status": "published",
+      "required": [
+        "params",
+        "assets/libero100_seed123_70_30/norm_stats.json",
+        "_CHECKPOINT_METADATA"
+      ],
+      "files": {
+        "_CHECKPOINT_METADATA": {
+          "size_bytes": 426,
+          "sha256": "7c17acd40b1d711855b314b95cc211398d12b518205aa1b53b131b11532981bf"
+        },
+        "assets/libero100_seed123_70_30/norm_stats.json": {
+          "size_bytes": 1963,
+          "sha256": "f759d9913867524ec0072de8df63d3d52b5f2c196450d42dc1fab81e61738561"
+        },
+        "params/_METADATA": {
+          "size_bytes": 23850,
+          "sha256": "270d393bdc5a7833065b0213a807cd80b17dcad633e223e92f16545f8534c851"
+        },
+        "params/_sharding": {
+          "size_bytes": 14223,
+          "sha256": "4a3797e078ddcdff693d5af40f156e8f4158e6399a633655e7f28840bf5e19a8"
+        },
+        "params/array_metadatas/process_0": {
+          "size_bytes": 9260,
+          "sha256": "fb7bed20b8a5b6846f759c916fa467c2cd120d5a1405063af76714f7fb6d45cf"
+        },
+        "params/d/ae4e6907bcd6861af45315d96861b926": {
+          "size_bytes": 2638,
+          "sha256": "d2eb043af794de774181c7a776fe81a18e8de68a6b06c6a7c7f72f8ab50651ea"
+        },
+        "params/manifest.ocdbt": {
+          "size_bytes": 118,
+          "sha256": "ade6b5bd5e466fdb09e42c93510b59b4d2da985e25b9e65470ad9fbe7540edce"
+        },
+        "params/ocdbt.process_0/d/091d099287b58e6464d4b344955abc9b": {
+          "size_bytes": 1369608464,
+          "sha256": "278cba70f1e51686af3c120452a79fa37757064b6a5b879f335e7cb977c88649"
+        },
+        "params/ocdbt.process_0/d/19b06d6545a6c7c6cfb86e7a86e604b4": {
+          "size_bytes": 1176,
+          "sha256": "21231ba851611192d243a79f0c8b98b047b7b59d3f9ebef9901007c8f5476c7d"
+        },
+        "params/ocdbt.process_0/d/224d39b7edf59d3e8e1448f856c03bff": {
+          "size_bytes": 2240294326,
+          "sha256": "a9e0b597f5a4e8081a503f3b291285304ead853c1c45c3960aa664947b18e40c"
+        },
+        "params/ocdbt.process_0/d/3e046c89d4998e6a5993247d8894d278": {
+          "size_bytes": 2240584312,
+          "sha256": "d5c0610c3467fc8a80d70505c756ede7035cf78bfaf4d10adfaa3dfbc4aa180c"
+        },
+        "params/ocdbt.process_0/d/633deefdc87892c10cbd24d9d16ee865": {
+          "size_bytes": 2219061341,
+          "sha256": "cbb359a928a8e93b024b9d31ac4ca470ad4f2db4995f19d6cdf53afdab06e3fb"
+        },
+        "params/ocdbt.process_0/d/804a37716976bead05f22617957edbbf": {
+          "size_bytes": 1957002914,
+          "sha256": "a8201ab30ecea40d8af0f5f5208ec3f9111146815fbada80eb26ef1e05b8ad97"
+        },
+        "params/ocdbt.process_0/d/9d374b2ffc4fdc6c264de8cdbbd0a7ff": {
+          "size_bytes": 5514,
+          "sha256": "c5c4b52bc80b73b86c62e3961ef3a317930d346823618c04c11ece10b5dfc5c9"
+        },
+        "params/ocdbt.process_0/d/b9b08b25da6814124268fa160677cbcd": {
+          "size_bytes": 2624,
+          "sha256": "5c7884c1553702d6f2e712bc82dc78a44023bee971936c9b7529bb528f1e1204"
+        },
+        "params/ocdbt.process_0/d/d6a9d7ac08f10e8781906748b2097e34": {
+          "size_bytes": 219,
+          "sha256": "2291c82a77115e1b38a94d245570ce162f40c50e1fafa3deaeb6c6f6ae1c499c"
+        },
+        "params/ocdbt.process_0/d/e13add4f6dcd2ee4c9d6ff0f41e3c982": {
+          "size_bytes": 174390250,
+          "sha256": "e0085344ca7747868f9956891f5760d91a3522b04008e96170a9f934927647d8"
+        },
+        "params/ocdbt.process_0/d/fc141181e9c01d8ca93e7c0fca2c815d": {
+          "size_bytes": 2240301779,
+          "sha256": "786458dabf792d7facb24fb206f1463736b65e0beda49c052ebec63702c13dc9"
+        },
+        "params/ocdbt.process_0/manifest.ocdbt": {
+          "size_bytes": 401,
+          "sha256": "6d2483e108329c1a0f88cca931e3c580cffb0272d2656f92f8390f90d964377d"
+        }
+      },
+      "private": false,
+      "size_bytes": 12441305798
+    },
+    "victr": {
+      "path": "victr/4999",
+      "repo_id": "Lewis31231/victr-libero100-victr-pi05-k1",
+      "revision": "7e9b5051c0f916f30487343f6c2fe2d9b0a3c135",
+      "status": "published",
+      "required": [
+        "params",
+        "assets/libero100_seed123_70_30/norm_stats.json",
+        "_CHECKPOINT_METADATA"
+      ],
+      "files": {
+        "_CHECKPOINT_METADATA": {
+          "size_bytes": 426,
+          "sha256": "a0df8a8a43ee1f9f8a560c88a555533bd34fd1c8442cc6c0c0b7ec83af2d4782"
+        },
+        "assets/libero100_seed123_70_30/norm_stats.json": {
+          "size_bytes": 1963,
+          "sha256": "f759d9913867524ec0072de8df63d3d52b5f2c196450d42dc1fab81e61738561"
+        },
+        "params/_METADATA": {
+          "size_bytes": 23835,
+          "sha256": "d04ca5ab6a37436ce0670aaa7167ad1eed4c7082d9b1303f45fd3889a0e0543f"
+        },
+        "params/_sharding": {
+          "size_bytes": 15575,
+          "sha256": "36193d78dfa5fb9001a9a42f1095b23086b2f5fbb2f32d27230138c828f6db04"
+        },
+        "params/array_metadatas/process_0": {
+          "size_bytes": 9230,
+          "sha256": "bd8bf4045beb2da82c813740b2e764719d9b0cb8533d5428680f269008a5c025"
+        },
+        "params/d/c495742c71e44005b74cb32e4c6fe195": {
+          "size_bytes": 14686,
+          "sha256": "7a4705b455f603c78e9d9b14c47c575dd284665301834dc721d5a894922be52d"
+        },
+        "params/manifest.ocdbt": {
+          "size_bytes": 118,
+          "sha256": "1b906ae6ac3dc0c2f39a00c8f6205410c226aeb715345744c86de86aea640943"
+        },
+        "params/ocdbt.process_0/d/21f4b88e7883deebf3b798118697cf74": {
+          "size_bytes": 1181,
+          "sha256": "612ffd0aee4fff26256dc107f3d5f690fccddef117b8b0e19fcf46fd52d263c2"
+        },
+        "params/ocdbt.process_0/d/6550e7bee5bcd91c22931e7c0e33587d": {
+          "size_bytes": 217,
+          "sha256": "b38971585ddef3a8d6286893f2929c64c0e2e0f6d637947b5b6a58f1af7933a5"
+        },
+        "params/ocdbt.process_0/d/86232b353ccb1417010da76ccd14a986": {
+          "size_bytes": 2189671407,
+          "sha256": "0e50c46cddba12c85a6995e5ae85d960e29abfe52bbaf64e7dd2e1f5fa2408fe"
+        },
+        "params/ocdbt.process_0/d/98fe1d12aadf6c381b77811de06120f5": {
+          "size_bytes": 2240586432,
+          "sha256": "a71bb182278fde9dc73b6415fe16f46cdcf50332df4408cd9d69db02393ae0a5"
+        },
+        "params/ocdbt.process_0/d/c6f19d6edba6156c8e826b20f64201ea": {
+          "size_bytes": 5621,
+          "sha256": "b9fc65637713fba98853fab0d373e49f0110984bb7dadfd6c065fca21da992a3"
+        },
+        "params/ocdbt.process_0/d/c8b1156878b017afd93d71c89695ee9a": {
+          "size_bytes": 2240321115,
+          "sha256": "2e2c63afed159ff9562699f18013951ed76447cc4c6fac67a0abff27364b4aac"
+        },
+        "params/ocdbt.process_0/d/c9eeaca9a241b2530fcdfc5b8d36eb70": {
+          "size_bytes": 2345302462,
+          "sha256": "bbddf17555f363e87a38cda1c5c9bd0ff8158731cc4a60c15f40c7da029d5b85"
+        },
+        "params/ocdbt.process_0/d/cb5480fb7c671f18856c36e526d5a1e5": {
+          "size_bytes": 1184327776,
+          "sha256": "328a5428c525232eea03e4b53f04446b36556592b0828d4883c482b1a72637f6"
+        },
+        "params/ocdbt.process_0/d/e8ce80940227dedda4e69b92bb63f01a": {
+          "size_bytes": 14669,
+          "sha256": "02a529f890bdce5af11dca6a98ba601d2d358ebce9f201083aaa2080e25a6aff"
+        },
+        "params/ocdbt.process_0/d/ed46fb3db53ae2053fab657433645858": {
+          "size_bytes": 2240317398,
+          "sha256": "b4a815ec8f2750eaa02621081f22cbef223fc8ca53cfb9e0f21020c458a2ee50"
+        },
+        "params/ocdbt.process_0/manifest.ocdbt": {
+          "size_bytes": 360,
+          "sha256": "87da43b1057e72826fe17309e918c8dd4b3a591b3be880b5fe5916471bc5c544"
+        }
+      },
+      "private": false,
+      "size_bytes": 12440614471
+    },
+    "vfe": {
+      "path": "vfe/checkpoint_step_30000.pt",
+      "repo_id": "Lewis31231/victr-libero100-ic-vfe",
+      "revision": "a5f3d671c6e76a35c1cdf589d9ba40178909f781",
+      "status": "published",
+      "training_steps": 30000,
+      "global_batch_size": 160,
+      "lr": 1e-05,
+      "data_split_preset": "libero100_seed123_70_30_query40_ctx10_new",
+      "vfe_preset": "gemma3_270m_native_dualres_context104_stride5_freeze_vision_independent_context_attention",
+      "files": {
+        "checkpoint_step_30000.pt": {
+          "size_bytes": 2852940510,
+          "sha256": "334254249323d4083d0c2fa03a28db27dc492400fe3f984d4e34f00fa459b661"
+        }
+      },
+      "private": false,
+      "size_bytes": 2852940510
+    }
+  }
+}

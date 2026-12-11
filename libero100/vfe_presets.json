@@ -1,0 +1,82 @@
+{
+  "defaults": {
+    "model": {
+      "backbone": "gemma3_native_style_270m_context",
+      "context_enabled": true,
+      "vision_model_name": "google/siglip-so400m-patch14-384",
+      "context_vision_model_name": "facebook/dinov3-vits16-pretrain-lvd1689m",
+      "native_vision_model_name": "google/gemma-3-4b-pt",
+      "native_vision_model_revision": null,
+      "native_vision_projector_mode": "dualres_two_stage_merger",
+      "attention_mode": "independent_sliding_block_causal_full",
+      "language_model_name": "google/gemma-3-270m",
+      "torch_dtype": "bf16",
+      "freeze_backbone": false,
+      "freeze_native_vision": false,
+      "freeze_vision": true,
+      "freeze_recap_detail_merger": false,
+      "lora": false,
+      "lora_rank": 16,
+      "lora_alpha": 32.0,
+      "lora_dropout": 0.05,
+      "lora_target_modules": "q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj",
+      "gradient_checkpointing": true,
+      "obs_key": "agentview_rgb,eye_in_hand_rgb",
+      "proprio_key": "joint_states,gripper_states",
+      "image_size": 0,
+      "query_history_offsets": [
+        0
+      ],
+      "context_obs_key": "agentview_rgb,eye_in_hand_rgb",
+      "context_progress_enabled": false,
+      "context_slot_embedding_enabled": true,
+      "context_image_size": 0,
+      "context_max_original_timesteps": 520,
+      "context_stride": 5,
+      "context_patch_tokens_per_image": 256,
+      "query_patch_tokens_per_image": 729,
+      "query_vision_projector_mode": "linear",
+      "query_image_preprocess_mode": "hf_cpu",
+      "context_image_chunk_size": 4,
+      "max_language_tokens": 32,
+      "loss_type": "hard_ce",
+      "soft_label_sigma": 0.01,
+      "huber_beta": 0.02,
+      "huber_weight": 1.0,
+      "adapter_init_std": 0.02,
+      "adapter_token_scale": 1.0,
+      "adapter_output_norm": "layernorm",
+      "match_adapter_token_rms": true,
+      "use_source_embeddings": true,
+      "log_input_embedding_stats": false,
+      "hidden_dim": 256,
+      "transformer_layers": 2,
+      "transformer_heads": 4,
+      "dropout": 0.1,
+      "vocab_size": 8192,
+      "context_sampling_mode": "end_anchored",
+      "context_max_timesteps": 104
+    },
+    "context_features": {
+      "enabled": true,
+      "output_dir": "data/features/gemma3_4b_context_stride5_pooled_raw_bf16",
+      "phases": [
+        "train",
+        "eval_unseen"
+      ],
+      "stage": "native_vision_pooled",
+      "model_name": null,
+      "model_revision": null,
+      "tokens_per_image": 256,
+      "model_dtype": "bf16",
+      "feature_dtype": "bf16",
+      "image_batch_size": 64,
+      "device": "cuda",
+      "overwrite": false
+    },
+    "description": "Dual-resolution Gemma 3 270M with independent context retrieval on native sliding-layer positions and bidirectional block-causal context mixing on native full-layer positions (layers 6, 12, and 18). The current observation and language remain a bidirectional query block that reads all context, and the value token reads the full sequence."
+  },
+  "presets": {
+    "gemma3_270m_native_dualres_context104_stride5_freeze_vision_independent_context_attention": {}
+  }
+}

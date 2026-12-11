@@ -35,6 +35,7 @@ COMMON_PREPROCESS_CONFIG_KEYS = {
     "paper_reference_path",
 }
 PREPROCESS_FORMAT_KEYS = {
+    "libero_hdf5": {"libero_root"},
     "lerobot_v21": set(),
 }
 

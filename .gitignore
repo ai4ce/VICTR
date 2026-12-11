@@ -54,3 +54,6 @@ logs/
 ckpt_exports/
 checkpoints/
 paper-release/
+
+# LIBERO-100 checkouts, datasets, checkpoints, and generated runtime paths
+libero100/local/
